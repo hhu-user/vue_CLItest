@@ -15,6 +15,6 @@
     components: {
       MySchool,
       StudentInfo,
-    },
+    }
   }
 </script>
