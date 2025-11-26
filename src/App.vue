@@ -1,24 +1,32 @@
 <template>
     <div>
-        <img src="./assets/logo.png" alt="logo">
-        <MySchool/>
-        <StudentInfo/>
+        <h1 v-text="msg" ref="title"></h1>
+        <button @click="showDOM1">Print the Precious DOM</button>
+        <MySchool ref="college"/>
+        <button @click="showDOM2">Print the Precious DOM</button>
     </div>
 </template>
 
 <script>
     import MySchool from './components/MySchool'
-    import StudentInfo from './components/StudentInfo'
 
     export default {
         name: "App",
         components: {
-            MySchool,
-            StudentInfo
+            MySchool
+        },
+        data() {
+            return {
+                msg: "Welcome to Study Vue!"
+            }
+        },
+        methods: {
+            showDOM1() {
+                console.log(this.$refs.title)   // h1标签
+            },
+            showDOM2() {
+                console.log(this.$refs.college) // School组件实例对象
+            }
         }
     }
 </script>
-
-<style lang="scss" scoped>
-
-</style>

@@ -1,9 +1,9 @@
-// 引入Vue
 import Vue from 'vue'
-// 引入App组件（所有组件的父组件）
 import App from './App.vue'
 
-// 创建Vue实例vm
+Vue.config.productionTip = false
+
 new Vue({
-    render: h => h(App),
-}).$mount("#app")
+    el: '#app',
+    render: h => h(App)
+})
