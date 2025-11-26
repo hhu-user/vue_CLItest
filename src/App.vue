@@ -1,6 +1,6 @@
 <template>
     <div>
-        <StudentInfo/>
+        <StudentInfo name="Alice" :age="18" gender="female"/>
     </div>
 </template>
 
