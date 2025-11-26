@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="demo">
     <h2>Student Name: {{ name }}</h2>
     <h2>Student Gender: {{ gender }}</h2>
   </div>
@@ -16,3 +16,9 @@
     }
   }
 </script>
+
+<style scoped>
+  .demo {
+    background-color: orange;
+  }
+</style>

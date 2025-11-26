@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="demo">
     <h2>School Name: {{ name | mySlice }}</h2>
     <h2>School Address: {{ address }}</h2>
   </div>
@@ -16,3 +16,9 @@
     }
   }
 </script>
+
+<style>
+  .demo {
+    background-color: skyblue;
+  }
+</style>
