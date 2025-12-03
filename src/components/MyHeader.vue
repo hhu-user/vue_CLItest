@@ -1,14 +1,37 @@
 <template>
   <div>
     <div class="todo-header">
-      <input type="text" placeholder="请输入你的任务名称，按回车键确认" />
+      <input type="text" placeholder="请输入你的任务名称，按回车键确认" v-model="title" @keyup.enter="add" />
     </div>
   </div>
 </template>
 
 <script>
+  // 使用nanoid库获得id
+  import { nanoid } from 'nanoid'
+
   export default {
     name: 'MyHeader',
+    data() {
+      return {
+        // 为了实现不直接操作DOM（使用ev.target.value）而添加的属性
+        title: ''
+      }
+    },
+    methods: {
+      add() {
+        // 校验数据
+        if (!this.title.trim()) return
+
+        // 将用户输入包装成对象
+        const todoObj = { id: nanoid(), title: this.title, done: false }
+
+        // 使用父组件方法添加对象
+        this.addTask(todoObj)
+        this.title = ''
+      }
+    },
+    props: ["addTask"]
   }
 </script>
 

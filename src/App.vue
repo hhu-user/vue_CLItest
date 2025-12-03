@@ -2,8 +2,8 @@
   <div id="root">
     <div class="todo-container">
       <div class="todo-wrap">
-        <MyHeader />
-        <TodoList />
+        <MyHeader :addTask="addTask" />
+        <TodoList :tasks="todos" />
         <MyFooter />
       </div>
     </div>
@@ -22,6 +22,21 @@
       TodoList,
       MyFooter,
     },
+    data() {
+      return {
+        todos: [
+          { id: "001", title: "学前端", done: true },
+          { id: "002", title: "吃维生素", done: true },
+          { id: "003", title: "喝口服液", done: true },
+          { id: "004", title: "护肤", done: false }
+        ]
+      }
+    },
+    methods: {
+      addTask(todoObj) {
+        this.todos.unshift(todoObj)
+      }
+    }
   }
 </script>
 
