@@ -8,7 +8,7 @@
           :checkToogle="checkToogle"
           :deleteTask="deleteTask"
         />
-        <MyFooter />
+        <MyFooter :todos="todos" />
       </div>
     </div>
   </div>

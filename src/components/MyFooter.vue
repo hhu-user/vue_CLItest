@@ -4,7 +4,7 @@
       <label>
         <input type="checkbox" />
       </label>
-      <span> <span>已完成0</span> / 全部2 </span>
+      <span> <span>已完成{{ doneTotal }}</span> / 全部{{ todos.length }} </span>
       <button class="btn btn-danger">清除已完成任务</button>
     </div>
   </div>
@@ -13,10 +13,16 @@
 <script>
   export default {
     name: 'MyFooter',
+    props: ['todos'],
+    computed: {
+      doneTotal() {
+        return this.todos.reduce((pre, cur) => pre += cur.done ? 1 : 0, 0)
+      }
+    }
   }
 </script>
-
-<style lang="scss" scoped>
+d
+<stonyle lang="scss" scoped>
   /*footer*/
   .todo-footer {
     height: 40px;
@@ -42,4 +48,4 @@
     float: right;
     margin-top: 5px;
   }
-</style>
+</stonyle>
