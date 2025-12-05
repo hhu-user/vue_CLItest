@@ -7,6 +7,7 @@
         :key="task.id"
         :todo="task"
         :checkToogle="checkToogle"
+        :deleteTask="deleteTask"
       />
     </ul>
   </div>
@@ -18,7 +19,7 @@
   export default {
     name: 'TodoList',
     components: { TodoItem },
-    props: ['tasks', 'checkToogle'],
+    props: ['tasks', 'checkToogle', 'deleteTask'],
   }
 </script>
 

@@ -3,7 +3,11 @@
     <div class="todo-container">
       <div class="todo-wrap">
         <MyHeader :addTask="addTask" />
-        <TodoList :tasks="todos" :checkToogle="checkToogle" />
+        <TodoList
+          :tasks="todos"
+          :checkToogle="checkToogle"
+          :deleteTask="deleteTask"
+        />
         <MyFooter />
       </div>
     </div>
@@ -40,6 +44,9 @@
         this.todos.forEach((task) => {
           if (task.id === id) task.done = !task.done
         })
+      },
+      deleteTask(id) {
+        this.todos = this.todos.filter((todo) => todo.id !== id)
       },
     },
   }
