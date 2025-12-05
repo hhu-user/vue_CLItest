@@ -8,7 +8,7 @@
           :checkToogle="checkToogle"
           :deleteTask="deleteTask"
         />
-        <MyFooter :todos="todos" />
+        <MyFooter :todos="todos" :checkAllTasks="checkAllTasks" :clearCompleted="clearCompleted" />
       </div>
     </div>
   </div>
@@ -48,6 +48,12 @@
       deleteTask(id) {
         this.todos = this.todos.filter((todo) => todo.id !== id)
       },
+      checkAllTasks(done) {
+        this.todos.forEach((todo) => (todo.done = done))
+      },
+      clearCompleted() {
+        this.todos = this.todos.filter((todo) => !todo.done)
+      }
     },
   }
 </script>
