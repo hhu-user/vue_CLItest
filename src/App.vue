@@ -3,7 +3,7 @@
     <div class="todo-container">
       <div class="todo-wrap">
         <MyHeader :addTask="addTask" />
-        <TodoList :tasks="todos" />
+        <TodoList :tasks="todos" :checkToogle="checkToogle" />
         <MyFooter />
       </div>
     </div>
@@ -25,18 +25,23 @@
     data() {
       return {
         todos: [
-          { id: "001", title: "学前端", done: true },
-          { id: "002", title: "吃维生素", done: true },
-          { id: "003", title: "喝口服液", done: true },
-          { id: "004", title: "护肤", done: false }
-        ]
+          { id: '001', title: '学前端', done: true },
+          { id: '002', title: '吃维生素', done: true },
+          { id: '003', title: '喝口服液', done: true },
+          { id: '004', title: '护肤', done: false },
+        ],
       }
     },
     methods: {
       addTask(todoObj) {
         this.todos.unshift(todoObj)
-      }
-    }
+      },
+      checkToogle(id) {
+        this.todos.forEach((task) => {
+          if (task.id === id) task.done = !task.done
+        })
+      },
+    },
   }
 </script>
 

@@ -2,7 +2,12 @@
   <div>
     <ul class="todo-main">
       <!-- 利用todo参数向item传参 -->
-      <TodoItem v-for="task in tasks" :key="task.id" :todo="task" />
+      <TodoItem
+        v-for="task in tasks"
+        :key="task.id"
+        :todo="task"
+        :checkToogle="checkToogle"
+      />
     </ul>
   </div>
 </template>
@@ -13,7 +18,7 @@
   export default {
     name: 'TodoList',
     components: { TodoItem },
-    props: ["tasks"]
+    props: ['tasks', 'checkToogle'],
   }
 </script>
 
