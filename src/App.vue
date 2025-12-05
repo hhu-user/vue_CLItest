@@ -8,7 +8,11 @@
           :checkToogle="checkToogle"
           :deleteTask="deleteTask"
         />
-        <MyFooter :todos="todos" :checkAllTasks="checkAllTasks" :clearCompleted="clearCompleted" />
+        <MyFooter
+          :todos="todos"
+          :checkAllTasks="checkAllTasks"
+          :clearCompleted="clearCompleted"
+        />
       </div>
     </div>
   </div>
@@ -28,12 +32,7 @@
     },
     data() {
       return {
-        todos: [
-          { id: '001', title: '学前端', done: true },
-          { id: '002', title: '吃维生素', done: true },
-          { id: '003', title: '喝口服液', done: true },
-          { id: '004', title: '护肤', done: false },
-        ],
+        todos: JSON.parse(localStorage.getItem('todos')) || [],
       }
     },
     methods: {
@@ -53,7 +52,16 @@
       },
       clearCompleted() {
         this.todos = this.todos.filter((todo) => !todo.done)
-      }
+      },
+    },
+    watch: {
+      todos: {
+        // 实现深度监视以监视done值改变
+        deep: true,
+        handler(value) {
+          localStorage.setItem('todos', JSON.stringify(value))
+        },
+      },
     },
   }
 </script>
