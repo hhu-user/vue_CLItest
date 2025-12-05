@@ -1,113 +1,59 @@
 <template>
-  <div id="root">
-    <div class="todo-container">
-      <div class="todo-wrap">
-        <MyHeader :addTask="addTask" />
-        <TodoList
-          :tasks="todos"
-          :checkToogle="checkToogle"
-          :deleteTask="deleteTask"
-        />
-        <MyFooter
-          :todos="todos"
-          :checkAllTasks="checkAllTasks"
-          :clearCompleted="clearCompleted"
-        />
-      </div>
-    </div>
+  <div class="app">
+    <h2>{{ msg }}</h2>
+    <!-- 通过父组件给子组件传递函数类型的props实现子向父传递数 -->
+    <MySchool :getSchoolName="getSchoolName" />
+    <hr />
+    <!-- 通过父组件给子组件绑定自定义事件实现子向父传递数据 -->
+    <!-- <StudentInfo v-on:myMethod="getStudentName" /> -->
+    <StudentInfo @myMethod="getStudentName" />
+    <!-- 自定义事件的另一种写法，但由于Vue3移除了$on，不学了 -->
+    <!-- <StudentInfo ref="getStudentName" /> -->
   </div>
 </template>
 
 <script>
-  import MyHeader from './components/MyHeader'
-  import TodoList from './components/TodoList'
-  import MyFooter from './components/MyFooter.vue'
+  import MySchool from './components/MySchool'
+  import StudentInfo from './components/StudentInfo'
 
   export default {
     name: 'App',
     components: {
-      MyHeader,
-      TodoList,
-      MyFooter,
+      MySchool,
+      StudentInfo,
     },
     data() {
       return {
-        todos: JSON.parse(localStorage.getItem('todos')) || [],
+        msg: "HELLO"
       }
     },
     methods: {
-      addTask(todoObj) {
-        this.todos.unshift(todoObj)
+      getSchoolName(name) {
+        console.log("the school name is:", name)
       },
-      checkToogle(id) {
-        this.todos.forEach((task) => {
-          if (task.id === id) task.done = !task.done
-        })
-      },
-      deleteTask(id) {
-        this.todos = this.todos.filter((todo) => todo.id !== id)
-      },
-      checkAllTasks(done) {
-        this.todos.forEach((todo) => (todo.done = done))
-      },
-      clearCompleted() {
-        this.todos = this.todos.filter((todo) => !todo.done)
-      },
-    },
-    watch: {
-      todos: {
-        // 实现深度监视以监视done值改变
-        deep: true,
-        handler(value) {
-          localStorage.setItem('todos', JSON.stringify(value))
-        },
-      },
-    },
+      getStudentName(name) {
+        console.log("the student name is:", name)
+      }
+    }
   }
 </script>
 
 <style>
-  /*base*/
-  body {
-    background: #fff;
+  .app {
+    background-color: #ddd;
+    padding: 5px;
   }
 
-  .btn {
-    display: inline-block;
-    padding: 4px 12px;
-    margin-bottom: 0;
-    font-size: 14px;
-    line-height: 20px;
-    text-align: center;
-    vertical-align: middle;
-    cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
-      0 1px 2px rgba(0, 0, 0, 0.05);
-    border-radius: 4px;
-  }
-
-  .btn-danger {
-    color: #fff;
-    background-color: #da4f49;
-    border: 1px solid #bd362f;
-  }
-
-  .btn-danger:hover {
-    color: #fff;
-    background-color: #bd362f;
-  }
-
-  .btn:focus {
-    outline: none;
-  }
-
-  .todo-container {
-    width: 600px;
-    margin: 0 auto;
-  }
-  .todo-container .todo-wrap {
-    padding: 10px;
+  button {
+    padding: 5px;
     border: 1px solid #ddd;
     border-radius: 5px;
+    color: #444;
+    font-weight: 700;
+  }
+  
+  button:hover {
+    background-color: #ddd;
+    cursor: pointer;
   }
 </style>
