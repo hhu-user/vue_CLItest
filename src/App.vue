@@ -6,7 +6,7 @@
     <hr />
     <!-- 通过父组件给子组件绑定自定义事件实现子向父传递数据 -->
     <!-- <StudentInfo v-on:myMethod="getStudentName" /> -->
-    <StudentInfo @myMethod="getStudentName" />
+    <StudentInfo @myMethod="getStudentName" @demo="demo1" />
     <!-- 自定义事件的另一种写法，但由于Vue3移除了$on，不学了 -->
     <!-- <StudentInfo ref="getStudentName" /> -->
   </div>
@@ -33,6 +33,9 @@
       },
       getStudentName(name) {
         console.log("the student name is:", name)
+      },
+      demo1() {
+        console.log("demo1 is called")
       }
     }
   }
