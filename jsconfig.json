@@ -16,6 +16,6 @@
       "scripthost"
     ],
     // 设置忽略TypeScript6.0版本的相关弃用警告
-    "ignoreDeprecations": "6.0"
+    // "ignoreDeprecations": "6.0"
   }
 }
